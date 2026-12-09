@@ -1,0 +1,19 @@
+claude/settings.json
+  s_15a803e4c9aa69::t_6aaf8677996f01 6-14,19-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f9edb530ff7588dd486301b2401c738991d0e67f",
+  "prompts": {},
+  "sessions": {
+    "s_15a803e4c9aa69": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_15a803e4c9aa69",
+        "model": "unknown"
+      },
+      "human_author": "Brandon Kiefer <brandon.kiefer@front.com>"
+    }
+  }
+}
