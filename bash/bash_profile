@@ -49,9 +49,14 @@ _nvmrc_hook() {
   [[ -f ".nvmrc" ]] && nvm use
 }
 
-if ! [[ "${PROMPT_COMMAND:-}" =~ _nvmrc_hook ]]; then
+# NOTE(bmkiefer 12-28-2026): environments that use fnm instead of nvm skip the
+# hook so cd doesn't call a missing nvm.
+nvm_hook_missing=true
+[[ "${PROMPT_COMMAND:-}" =~ _nvmrc_hook ]] && nvm_hook_missing=false
+if type nvm >/dev/null 2>&1 && $nvm_hook_missing; then
   PROMPT_COMMAND="_nvmrc_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 fi
+unset nvm_hook_missing
 
 # NOTE(bmkiefer 09-10-2026): self-updating tools drop binaries in ~/.local/bin,
 # which bash does not put on PATH by default. Claude Code's native updater and
